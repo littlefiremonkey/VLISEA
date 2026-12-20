@@ -43,9 +43,9 @@
 
 ### 1.1 SAR 成像几何与 IPP 斜距投影 / SAR Imaging Geometry and IPP Slant-Range Projection
 
-**中文**：设目标世界坐标为 `P_w = [x, y, z]^T`，成像参数为入射角 `θ`、斜视角 `φ`、航迹角 `α`、平台高度 `H`、距离/方位分辨率 `ρr / ρa`、采样点数 `Nr / Na`。IPP 投影模型（源自 SAR-GS [2]）为：
+**中文**：设目标世界坐标为 `P_w = [x, y, z]^T`，成像参数为入射角 `θ`、斜视角 `φ`、航迹角 `α`、平台高度 `H`、距离/方位分辨率 `ρr / ρa`、采样点数 `Nr / Na`。IPP 投影模型（源自 SAR-GS）为：
 
-**English**: Let the target world coordinate be `P_w = [x, y, z]^T`, with incidence angle `θ`, squint angle `φ`, track angle `α`, platform altitude `H`, range/azimuth resolutions `ρr / ρa`, and sample counts `Nr / Na`. The IPP projection model (from SAR-GS [2]) is:
+**English**: Let the target world coordinate be `P_w = [x, y, z]^T`, with incidence angle `θ`, squint angle `φ`, track angle `α`, platform altitude `H`, range/azimuth resolutions `ρr / ρa`, and sample counts `Nr / Na`. The IPP projection model (from SAR-GS) is:
 
 ```
 β        = arcsin(sinθ · cosφ)                       有效入射角 / effective incidence angle
@@ -85,9 +85,9 @@ E(P) = Σ_k  mask_k(proj_k(P)) · img_k(proj_k(P))
 | **ISEA（PSO 精化实现，原始对比方法）/ ISEA (PSO-refined, original baseline)** | **中文**：粗网格预计算各视角投影与能量，并维护"像素 → 网格点"反向索引以增量更新；每轮取能量最高的若干网格点作为 PSO 粒子初值，以 `E(P)` 为适应度精化，得到全局最优位置后擦除其投影掩膜，循环至剩余能量低于阈值。<br>**English**: A coarse grid precomputes per-view projections and energies, with a pixel-to-grid reverse index for incremental updates. Each round initializes PSO particles from the highest-energy grid points, refines them with `E(P)` as fitness, and erases the projected mask of the global best until residual energy drops below the threshold. | [pso_vlisea.m](pso_vlisea.m) |
 | **VLISEA（主方法）/ VLISEA (main method)** | **中文**：① 域无关预处理：中值背景扣除 + 99.9 分位归一化 + MAD 自适应阈值；② 自动场景范围：粗网格反投影能量筛选活跃体素并收紧边界；③ 粗网格能量剥离：候选点投影到各视角最近像素，CSR 反向索引增量维护候选能量，逐点 argmax + 立方体 footprint 擦除；④ 在线八叉树细化：每选中一个粗网格点，在其粗体素内基于当前剩余掩膜做 N 轮 2×2×2 细分，仅当子体素能量提升超过 `octree_min_gain` 才移动。<br>**English**: (1) Domain-agnostic preprocessing: median background subtraction + 99.9-percentile normalization + MAD adaptive threshold; (2) automatic scene bounds: coarse-grid backprojection energy selects active voxels and tightens bounds; (3) coarse-grid energy peeling: candidates project to nearest pixels per view, CSR reverse indexing updates candidate energies incrementally, argmax selection with cubic footprint erasure; (4) online octree refinement: for each selected coarse point, perform N rounds of 2×2×2 subdivision inside its coarse voxel on the current residual masks, accepting a child only if its energy gain exceeds `octree_min_gain`. | [isea_core.py](deep_vlisea/dvl/isea_core.py)、[gui_bridge.py](deep_vlisea/gui_bridge.py) |
 
-**中文**：三种方法共享同一套投影几何与能量剥离思想，对应主论文 [1] 的体素化最大序列图像能量累积框架；ISEA 的 PSO 精化实现额外使用粒子群优化 [4]；VLISEA 为面向真实数据的无训练工程实现（自适应预处理、自动范围、八叉树细化）。
+**中文**：三种方法共享同一套投影几何与能量剥离思想，对应主论文 [1] 的体素化最大序列图像能量累积框架；ISEA 的 PSO 精化实现额外使用粒子群优化（PSO）；VLISEA 为面向真实数据的无训练工程实现（自适应预处理、自动范围、八叉树细化）。
 
-**English**: All three methods share the same projection geometry and energy-peeling idea, corresponding to the voxel-based maximum sequence image energy accumulation framework in the primary paper [1]. The PSO-refined ISEA implementation additionally uses particle swarm optimization [4]. VLISEA is a training-free engineering implementation for real data (adaptive preprocessing, automatic bounds, and octree refinement).
+**English**: All three methods share the same projection geometry and energy-peeling idea, corresponding to the voxel-based maximum sequence image energy accumulation framework in the primary paper [1]. The PSO-refined ISEA implementation additionally uses particle swarm optimization (PSO). VLISEA is a training-free engineering implementation for real data (adaptive preprocessing, automatic bounds, and octree refinement).
 
 ---
 
@@ -277,29 +277,20 @@ python deep_vlisea/eval_imgs.py --out_dir deep_vlisea/results --device cuda
 
 ## 7. 参考文献与引用方式 / References and Citation
 
-**中文**：完整引用格式、BibTeX 与代码对应位置见 [REFERENCES.md](REFERENCES.md)。核心引用如下：
+**中文**：本项目引用信息仅保留主方法论文 [1]，完整引用格式、BibTeX 与代码对应位置见 [REFERENCES.md](REFERENCES.md)。
 
-**English**: Full citation formats, BibTeX entries, and code mappings are provided in [REFERENCES.md](REFERENCES.md). Key references:
+**English**: The citation information of this project retains only the primary method paper [1]; full citation formats, BibTeX entries, and code mappings are provided in [REFERENCES.md](REFERENCES.md).
 
-1. **主方法论文 / Primary method paper（优先引用 / preferred citation）**
+1. **主方法论文 / Primary method paper**
    Y. Liu, X. Leng, X. Xu, J. Li, and K. Ji, "3-D Reconstruction of Ship Targets With Complex Motion by Single-Channel Synthetic Aperture Radar," *IEEE Transactions on Geoscience and Remote Sensing*, vol. 64, Art. no. 5207416, 2026.
    链接 / Link: <https://doi.org/10.1109/TGRS.2026.3691997>
-2. **SAR-GS（IPP 投影模型与渲染数据 / IPP projection model and rendered data）**
-   A. Li, Z. Lei, J. Wei, and F. Xu, "SAR-GS: Gaussian Splatting based SAR Images Rendering and Target Reconstruction," *arXiv:2506.21633*, 2025.
-   链接 / Link: <https://arxiv.org/abs/2506.21633>
-3. **MSTAR 数据集 / MSTAR dataset**
-   T. D. Ross, S. W. Worrell, V. J. Velten, J. C. Mossing, and M. L. Bryant, "Standard SAR ATR evaluation experiments using the MSTAR public release data set," *Proc. SPIE*, vol. 3370, pp. 566–573, 1998.
-   链接 / Link: <https://doi.org/10.1117/12.321859>
-4. **粒子群优化 / Particle swarm optimization**
-   J. Kennedy and R. Eberhart, "Particle swarm optimization," *Proc. IEEE ICNN*, vol. 4, pp. 1942–1948, 1995.
-   链接 / Link: <https://doi.org/10.1109/ICNN.1995.488968>
 
-**中文引用方式**：若在论文中引用本工作，请使用 [1] 的 IEEE 或 BibTeX 格式（见 [REFERENCES.md](REFERENCES.md)）；GitHub 仓库页面的 "Cite this repository" 会读取 [CITATION.cff](CITATION.cff) 自动生成引用。若使用 IPP 投影实现或 FEKO/RaySAR 真值数据，请同时引用 [2]；使用 MSTAR 数据请引用 [3]；使用 ISEA 的 PSO 精化实现请引用 [4]。
+**中文引用方式**：若在论文中引用本工作，请使用 [1] 的 IEEE 或 BibTeX 格式（见 [REFERENCES.md](REFERENCES.md)）；GitHub 仓库页面的 "Cite this repository" 会读取 [CITATION.cff](CITATION.cff) 自动生成引用。
 
-**English citation guidance**: When citing this work in a paper, use the IEEE or BibTeX format of [1] (see [REFERENCES.md](REFERENCES.md)). GitHub's "Cite this repository" reads [CITATION.cff](CITATION.cff) to generate citations automatically. Cite [2] as well if you use the IPP projection implementation or FEKO/RaySAR ground-truth data; cite [3] for MSTAR data; and cite [4] if you use the PSO-refined ISEA implementation.
+**English citation guidance**: When citing this work in a paper, use the IEEE or BibTeX format of [1] (see [REFERENCES.md](REFERENCES.md)). GitHub's "Cite this repository" reads [CITATION.cff](CITATION.cff) to generate citations automatically.
 
-> **中文**：参考论文 PDF 仅保留在本地，不随仓库分发（`.gitignore` 已忽略 `*.pdf`）。
-> **English**: The reference paper PDF is kept locally only and is not redistributed with the repository (`*.pdf` is ignored by `.gitignore`).
+> **中文**：本地参考文件为 `3-D_Reconstruction_of_Ship_Targets_With_Complex_Motion_by_Single-Channel_Synthetic_Aperture_Radar .pdf`，仅保留在本地，不随仓库分发（`.gitignore` 已忽略 `*.pdf`）。
+> **English**: The local reference file is `3-D_Reconstruction_of_Ship_Targets_With_Complex_Motion_by_Single-Channel_Synthetic_Aperture_Radar .pdf`, kept locally only and not redistributed with the repository (`*.pdf` is ignored by `.gitignore`).
 
 ---
 

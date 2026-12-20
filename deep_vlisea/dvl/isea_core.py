@@ -8,9 +8,6 @@ adaptive preprocessing, automatic scene bounds, energy peeling, and octree refin
       With Complex Motion by Single-Channel Synthetic Aperture Radar,"
       IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
       https://doi.org/10.1109/TGRS.2026.3691997
-  [2] A. Li, Z. Lei, J. Wei, F. Xu, "SAR-GS: Gaussian Splatting based SAR Images
-      Rendering and Target Reconstruction," arXiv:2506.21633, 2025.
-      https://arxiv.org/abs/2506.21633
   引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 
 仅依赖原生分辨率 SAR 图像、精确 SAR 投影几何和剩余能量剥离，

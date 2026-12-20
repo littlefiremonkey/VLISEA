@@ -3,11 +3,11 @@ function [images, params_list] = load_sar_images(folder_path, opts)
 %Load SAR images from a folder and parse imaging parameters from filenames
 %
 %  参考文献 / References:
-%    [3] T. D. Ross, S. W. Worrell, V. J. Velten, J. C. Mossing, M. L. Bryant,
-%        "Standard SAR ATR Evaluation Experiments Using the MSTAR Public Release
-%        Data Set," Proc. SPIE, vol. 3370, pp. 566-573, 1998.
-%        https://doi.org/10.1117/12.321859
-%    旧格式（Mstar_T72 等）来自 MSTAR 公开数据集。
+%    [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
+%        With Complex Motion by Single-Channel Synthetic Aperture Radar,"
+%        IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
+%        https://doi.org/10.1109/TGRS.2026.3691997
+%    旧格式（Mstar_T72 等）来自 MSTAR 公开实测数据。
 %    引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 %   输入:
 %       folder_path — 图像文件夹路径

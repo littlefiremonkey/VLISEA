@@ -7,12 +7,6 @@ Run the VLISEA physics core on all local ``imgs/renders`` datasets and generate 
       With Complex Motion by Single-Channel Synthetic Aperture Radar,"
       IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
       https://doi.org/10.1109/TGRS.2026.3691997
-  [2] A. Li et al., "SAR-GS: Gaussian Splatting based SAR Images Rendering and
-      Target Reconstruction," arXiv:2506.21633, 2025.
-      https://arxiv.org/abs/2506.21633
-  [3] T. D. Ross et al., "Standard SAR ATR Evaluation Experiments Using the
-      MSTAR Public Release Data Set," Proc. SPIE, vol. 3370, 1998.
-      https://doi.org/10.1117/12.321859
   引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 
 对每个数据文件夹执行：

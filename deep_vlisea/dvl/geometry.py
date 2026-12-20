@@ -2,10 +2,11 @@
 """SAR 成像几何与可微投影采样 / SAR imaging geometry and differentiable projection sampling.
 
 参考文献 / References:
-  [2] A. Li, Z. Lei, J. Wei, F. Xu, "SAR-GS: Gaussian Splatting based SAR Images
-      Rendering and Target Reconstruction," arXiv:2506.21633, 2025.
-      https://arxiv.org/abs/2506.21633
-  IPP 斜距投影模型源自 SAR-GS 渲染器实现。
+  [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
+      With Complex Motion by Single-Channel Synthetic Aperture Radar,"
+      IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
+      https://doi.org/10.1109/TGRS.2026.3691997
+  IPP 斜距投影模型实现参考 SAR-GS 渲染器的公开公式。
   引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 
 与 MATLAB 版本 sar_world_to_pixel.m / pso_vlisea.m 完全一致：

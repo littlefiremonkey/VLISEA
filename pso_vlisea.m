@@ -8,9 +8,6 @@ function [points_final, points_energy, exit_info, final_masks] = pso_vlisea(imag
 %        With Complex Motion by Single-Channel Synthetic Aperture Radar,"
 %        IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
 %        https://doi.org/10.1109/TGRS.2026.3691997
-%    [4] J. Kennedy, R. Eberhart, "Particle Swarm Optimization,"
-%        Proc. IEEE ICNN, vol. 4, pp. 1942-1948, 1995.
-%        https://doi.org/10.1109/ICNN.1995.488968
 %    引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 %
 %  中文：不预先划分体素空间，而是用"粗网格初筛 + PSO 精化"直接搜索多视角

@@ -3,10 +3,11 @@ function [r, c] = sar_world_to_pixel(x, y, z, params)
 %SAR world coordinates → image pixel coordinates (fully vectorized)
 %
 %  参考文献 / References:
-%    [2] A. Li, Z. Lei, J. Wei, F. Xu, "SAR-GS: Gaussian Splatting based SAR
-%        Images Rendering and Target Reconstruction," arXiv:2506.21633, 2025.
-%        https://arxiv.org/abs/2506.21633
-%    IPP 斜距投影模型源自 SAR-GS 的渲染器实现（renderer/sar_renderer.py）。
+%    [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
+%        With Complex Motion by Single-Channel Synthetic Aperture Radar,"
+%        IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
+%        https://doi.org/10.1109/TGRS.2026.3691997
+%    IPP 斜距投影模型实现参考 SAR-GS 渲染器的公开公式。
 %    引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 %   支持两种调用方式:
 %      [r, c] = sar_world_to_pixel(x, y, z, params)   — 分别传入坐标分量

@@ -3,12 +3,10 @@
 Real SAR-CAD renders / SAR-GS legacy data loading (aligned with MATLAB load_sar_images.m).
 
 参考文献 / References:
-  [2] A. Li et al., "SAR-GS: Gaussian Splatting based SAR Images Rendering and
-      Target Reconstruction," arXiv:2506.21633, 2025.
-      https://arxiv.org/abs/2506.21633
-  [3] T. D. Ross et al., "Standard SAR ATR Evaluation Experiments Using the
-      MSTAR Public Release Data Set," Proc. SPIE, vol. 3370, pp. 566-573, 1998.
-      https://doi.org/10.1117/12.321859
+  [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
+      With Complex Motion by Single-Channel Synthetic Aperture Radar,"
+      IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
+      https://doi.org/10.1109/TGRS.2026.3691997
   引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 """
 
