@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or method, please cite the following paper."
+title: "VLISEA: Multi-view SAR Target 3-D Reconstruction"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Yifan
+version: 1.0.0
+date-released: "2026-12-20"
+license: MIT
+keywords:
+  - synthetic aperture radar
+  - 3-D reconstruction
+  - voxel
+  - multi-view
+  - ISEA
+preferred-citation:
+  type: article
+  title: "3-D Reconstruction of Ship Targets With Complex Motion by Single-Channel Synthetic Aperture Radar"
+  authors:
+    - family-names: Liu
+      given-names: Yifan
+    - family-names: Leng
+      given-names: Xiangguang
+    - family-names: Xu
+      given-names: Xinqi
+    - family-names: Li
+      given-names: Jindeng
+    - family-names: Ji
+      given-names: Kefeng
+  journal: "IEEE Transactions on Geoscience and Remote Sensing"
+  volume: 64
+  article-number: 5207416
+  year: 2026
+  doi: "10.1109/TGRS.2026.3691997"
+  url: "https://doi.org/10.1109/TGRS.2026.3691997"

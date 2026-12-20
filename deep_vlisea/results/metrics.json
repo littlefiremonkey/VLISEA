@@ -1,0 +1,355 @@
+{
+  "args": {
+    "out_dir": "deep_vlisea\\results",
+    "stop_energy_ratio": 0.05,
+    "energy_floor_ratio": 0.1,
+    "max_points": 6000,
+    "octree_levels": 1,
+    "octree_min_gain": 0.02,
+    "device": "cuda"
+  },
+  "metrics": {
+    "sarcad_lamborghini": {
+      "n_points": 4665,
+      "recon2cad_mean_m": 0.10067975649708095,
+      "recon2cad_median_m": 0.06570775171772578,
+      "recon2cad_p90_m": 0.2416378197602135,
+      "recon_inlier_0.10m": 0.6270096463022508,
+      "recon_inlier_0.20m": 0.85016077170418,
+      "cad2recon_mean_m": 0.10919023099916295,
+      "cad_coverage_0.10m": 0.52435,
+      "cad_coverage_0.20m": 0.90505,
+      "cad_coverage_0.50m": 1.0,
+      "chamfer_sym_mean_m": 0.20986998749624391,
+      "bbox_iou": 0.7332855289612524,
+      "n_views": 31,
+      "image_shape": [
+        256,
+        256
+      ],
+      "resolution_m": 0.03,
+      "source_format": "sar_cad_renders",
+      "time_s": 9.642550468444824,
+      "total_elapsed_s": 9.90222716331482,
+      "residual_energy_ratio": 0.051104068303083394,
+      "grid_step": 0.06,
+      "min_voxel_size": 0.02,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -2.3999999538064003,
+          2.3999999538064003
+        ],
+        [
+          -3.359999991953373,
+          3.359999991953373
+        ],
+        [
+          0.0,
+          1.9199999570846558
+        ]
+      ],
+      "raw_n_points": 4905,
+      "threshold": 0.05
+    },
+    "sarcad_t72": {
+      "n_points": 2476,
+      "recon2cad_mean_m": 0.10745395710204332,
+      "recon2cad_median_m": 0.05405171162328634,
+      "recon2cad_p90_m": 0.26724891457343697,
+      "recon_inlier_0.10m": 0.6603392568659128,
+      "recon_inlier_0.20m": 0.8392568659127625,
+      "cad2recon_mean_m": 0.1382963496880925,
+      "cad_coverage_0.10m": 0.37920625,
+      "cad_coverage_0.20m": 0.8085,
+      "cad_coverage_0.50m": 0.9974625,
+      "chamfer_sym_mean_m": 0.24575030679013582,
+      "bbox_iou": 0.8359063601912816,
+      "n_views": 44,
+      "image_shape": [
+        300,
+        300
+      ],
+      "resolution_m": 0.05,
+      "source_format": "sar_cad_renders",
+      "time_s": 8.041929960250854,
+      "total_elapsed_s": 8.233880996704102,
+      "residual_energy_ratio": 0.07621114167101029,
+      "grid_step": 0.07500000111758709,
+      "min_voxel_size": 0.02500000037252903,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -4.55357157079769,
+          4.017857182904013
+        ],
+        [
+          -2.6785715707976903,
+          2.4107142576415623
+        ],
+        [
+          0.0,
+          3.7500000558793545
+        ]
+      ],
+      "raw_n_points": 2632,
+      "threshold": 0.05
+    },
+    "sarcad_burke": {
+      "n_points": 2027,
+      "recon2cad_mean_m": 0.11907732218830133,
+      "recon2cad_median_m": 0.07532752686989805,
+      "recon2cad_p90_m": 0.2728351944940071,
+      "recon_inlier_0.10m": 0.6082881105081401,
+      "recon_inlier_0.20m": 0.8184509126788357,
+      "cad2recon_mean_m": 0.1292214284679907,
+      "cad_coverage_0.10m": 0.44721875,
+      "cad_coverage_0.20m": 0.84125,
+      "cad_coverage_0.50m": 0.99701875,
+      "chamfer_sym_mean_m": 0.24829875065629203,
+      "bbox_iou": 0.8492820913993901,
+      "n_views": 24,
+      "image_shape": [
+        300,
+        300
+      ],
+      "resolution_m": 0.05,
+      "source_format": "sar_cad_renders",
+      "time_s": 3.865511417388916,
+      "total_elapsed_s": 3.959028720855713,
+      "residual_energy_ratio": 0.0711528683778095,
+      "grid_step": 0.07500000111758709,
+      "min_voxel_size": 0.02500000037252903,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -2.1428571829040135,
+          2.1428571829040135
+        ],
+        [
+          -5.357142795010336,
+          5.624999869747885
+        ],
+        [
+          0.0,
+          3.7500000558793545
+        ]
+      ],
+      "raw_n_points": 2032,
+      "threshold": 0.05
+    },
+    "sarcad_motorcycle": {
+      "n_points": 1193,
+      "recon2cad_mean_m": 0.05216592198665826,
+      "recon2cad_median_m": 0.02605238165028506,
+      "recon2cad_p90_m": 0.12267643229727045,
+      "recon_inlier_0.10m": 0.8633696563285834,
+      "recon_inlier_0.20m": 0.9547359597652976,
+      "cad2recon_mean_m": 0.05711316246551094,
+      "cad_coverage_0.10m": 0.95501875,
+      "cad_coverage_0.20m": 1.0,
+      "cad_coverage_0.50m": 1.0,
+      "chamfer_sym_mean_m": 0.10927908445216919,
+      "bbox_iou": 0.642138303671,
+      "n_views": 28,
+      "image_shape": [
+        500,
+        500
+      ],
+      "resolution_m": 0.02,
+      "source_format": "sar_cad_renders",
+      "time_s": 2.365696668624878,
+      "total_elapsed_s": 2.6826171875,
+      "residual_energy_ratio": 0.08522089341466176,
+      "grid_step": 0.06,
+      "min_voxel_size": 0.02,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -1.4999999916180968,
+          1.4999999916180968
+        ],
+        [
+          -1.7499999916180968,
+          1.7499999916180968
+        ],
+        [
+          0.0,
+          2.4999999441206455
+        ]
+      ],
+      "raw_n_points": 1203,
+      "threshold": 0.05
+    },
+    "feko_burke": {
+      "n_points": 1869,
+      "chamfer_l1": 0.20813119342679992,
+      "chamfer_l2": 0.12231600735964673,
+      "recon2ref_mean_m": 0.22747815565558904,
+      "ref2recon_mean_m": 0.18878423119801077,
+      "coverage_0.20": 0.605517872113406,
+      "precision_0.10": 0.39325842696629215,
+      "recall_0.10": 0.12925844066763204,
+      "f1_0.10": 0.19456585690428543,
+      "precision_0.25": 0.8352059925093633,
+      "recall_0.25": 0.7952899931407668,
+      "f1_0.25": 0.8147594031506298,
+      "precision_0.50": 0.918673087212413,
+      "recall_0.50": 0.9967990244645988,
+      "f1_0.50": 0.9561428031791944,
+      "n_views": 24,
+      "image_shape": [
+        301,
+        301
+      ],
+      "resolution_m": 0.1,
+      "source_format": "sar_cad_renders",
+      "time_s": 3.897089958190918,
+      "total_elapsed_s": 4.002171754837036,
+      "residual_energy_ratio": 0.2274093216118484,
+      "grid_step": 0.15000000000000002,
+      "min_voxel_size": 0.05,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -5.33020821318496,
+          4.703124911640771
+        ],
+        [
+          -10.03333321318496,
+          10.346875579212792
+        ],
+        [
+          0.0,
+          7.525000112131238
+        ]
+      ],
+      "raw_n_points": 1910,
+      "threshold": 0.05
+    },
+    "feko_ticon": {
+      "n_points": 1909,
+      "chamfer_l1": 0.19870231589529605,
+      "chamfer_l2": 0.07992148203297489,
+      "recon2ref_mean_m": 0.19932683801161752,
+      "ref2recon_mean_m": 0.19807779377897458,
+      "coverage_0.20": 0.5781528218626616,
+      "precision_0.10": 0.4070193818753274,
+      "recall_0.10": 0.12185491987303554,
+      "f1_0.10": 0.18755804167920698,
+      "precision_0.25": 0.8381351492928235,
+      "recall_0.25": 0.7647286521638151,
+      "f1_0.25": 0.799750998765266,
+      "precision_0.50": 0.9224724986904138,
+      "recall_0.50": 0.987845474955485,
+      "f1_0.50": 0.9540404227711238,
+      "n_views": 24,
+      "image_shape": [
+        301,
+        301
+      ],
+      "resolution_m": 0.1,
+      "source_format": "sar_cad_renders",
+      "time_s": 3.6275887489318848,
+      "total_elapsed_s": 3.7218728065490723,
+      "residual_energy_ratio": 0.22510187724627914,
+      "grid_step": 0.15000000000000002,
+      "min_voxel_size": 0.05,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -4.389583499287255,
+          3.7624999593244866
+        ],
+        [
+          -9.092708022450097,
+          10.346875579212792
+        ],
+        [
+          0.0,
+          7.525000112131238
+        ]
+      ],
+      "raw_n_points": 1964,
+      "threshold": 0.05
+    },
+    "raysar_t72": {
+      "n_points": 384,
+      "chamfer_l1": 0.2095677823758983,
+      "chamfer_l2": 0.06327967257204128,
+      "recon2ref_mean_m": 0.14783263741472732,
+      "ref2recon_mean_m": 0.27130292733706923,
+      "coverage_0.20": 0.2916715473819843,
+      "precision_0.10": 0.4270833333333333,
+      "recall_0.10": 0.046620592714068175,
+      "f1_0.10": 0.08406465322944169,
+      "precision_0.25": 0.8854166666666666,
+      "recall_0.25": 0.4664402014759283,
+      "f1_0.25": 0.6110024487393911,
+      "precision_0.50": 0.9713541666666666,
+      "recall_0.50": 0.9655616727187537,
+      "f1_0.50": 0.9684492582461325,
+      "n_views": 24,
+      "image_shape": [
+        124,
+        124
+      ],
+      "resolution_m": 0.2,
+      "source_format": "sar_cad_renders",
+      "time_s": 1.0494141578674316,
+      "total_elapsed_s": 1.1065902709960938,
+      "residual_energy_ratio": 0.07411500820406103,
+      "grid_step": 0.15000000000000002,
+      "min_voxel_size": 0.05,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -3.9454545300792563,
+          3.3818182271312582
+        ],
+        [
+          -4.509091071445834,
+          5.918182067234408
+        ],
+        [
+          0.0,
+          6.200000092387199
+        ]
+      ],
+      "raw_n_points": 390,
+      "threshold": 0.05
+    },
+    "mstar_t72": {
+      "n_points": 402,
+      "n_views": 45,
+      "image_shape": [
+        128,
+        128
+      ],
+      "resolution_m": 0.3,
+      "source_format": "legacy",
+      "time_s": 2.801837921142578,
+      "total_elapsed_s": 2.942714214324951,
+      "residual_energy_ratio": 0.5183097173905163,
+      "grid_step": 0.15000000000000002,
+      "min_voxel_size": 0.05,
+      "octree_levels": 1,
+      "bounds": [
+        [
+          -5.280000448226929,
+          8.160000562667847
+        ],
+        [
+          -5.672727281397039,
+          3.4909092729741875
+        ],
+        [
+          0.0,
+          9.600000381469727
+        ]
+      ],
+      "raw_n_points": 402,
+      "threshold": 0.05
+    }
+  }
+}
