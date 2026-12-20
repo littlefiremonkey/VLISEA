@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""结果图与点云保存工具。"""
+"""结果图与点云保存工具 / Result-plotting and point-cloud saving utilities."""
 
 import os
 

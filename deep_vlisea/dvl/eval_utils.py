@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""数据集配置、参考点云加载与评测指标工具（供最新版物理核心评估使用）。"""
+"""数据集配置、参考点云加载与评测指标工具（供 VLISEA 评估使用）。
+Dataset configuration, reference point-cloud loading, and evaluation metrics
+(for VLISEA evaluation).
+"""
 
 import csv
 import os
@@ -244,7 +247,7 @@ def unify_metrics(group, m):
 
 
 # ---------------------------------------------------------------------------
-# 原始 PSO-VLISEA 结果加载
+# ISEA（原始对比方法）结果加载 / Load ISEA (original baseline) results
 # ---------------------------------------------------------------------------
 def load_isea_points_sarcad(mat_name):
     path = os.path.join(RESULT_DIR, mat_name)

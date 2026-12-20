@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""MATLAB 统一界面调用入口：自动估计场景范围 / 运行最新版物理核心重建。
+"""MATLAB 统一界面调用入口：自动估计场景范围 / 运行 VLISEA 物理核心重建。
+MATLAB GUI bridge entry: automatic scene bounds estimation / VLISEA physics-core reconstruction.
 
 参考文献 / References:
   [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets

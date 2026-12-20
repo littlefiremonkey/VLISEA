@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Training-free 物理核心：自适应预处理、自动场景范围、能量剥离与八叉树细化。
+"""VLISEA training-free 物理核心 / VLISEA training-free physics core:
+自适应预处理、自动场景范围、能量剥离与八叉树细化 /
+adaptive preprocessing, automatic scene bounds, energy peeling, and octree refinement.
 
 参考文献 / References:
   [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets

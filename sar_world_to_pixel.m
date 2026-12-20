@@ -1,5 +1,6 @@
 function [r, c] = sar_world_to_pixel(x, y, z, params)
 %SAR_WORLD_TO_PIXEL  SAR世界坐标 → 图像像素坐标 (完全向量化版本)
+%SAR world coordinates → image pixel coordinates (fully vectorized)
 %
 %  参考文献 / References:
 %    [2] A. Li, Z. Lei, J. Wei, F. Xu, "SAR-GS: Gaussian Splatting based SAR

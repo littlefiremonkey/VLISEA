@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""SAR 成像几何与可微投影采样。
+"""SAR 成像几何与可微投影采样 / SAR imaging geometry and differentiable projection sampling.
 
 参考文献 / References:
   [2] A. Li, Z. Lei, J. Wei, F. Xu, "SAR-GS: Gaussian Splatting based SAR Images

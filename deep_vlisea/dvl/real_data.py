@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """真实 SAR-CAD renders / SAR-GS legacy 数据加载（与 MATLAB load_sar_images.m 对齐）。
+Real SAR-CAD renders / SAR-GS legacy data loading (aligned with MATLAB load_sar_images.m).
 
 参考文献 / References:
   [2] A. Li et al., "SAR-GS: Gaussian Splatting based SAR Images Rendering and

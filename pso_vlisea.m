@@ -1,5 +1,7 @@
 function [points_final, points_energy, exit_info, final_masks] = pso_vlisea(images, params_b, opts)
-%PSO_VLISEA  基于粒子群优化(PSO)的多视角SAR三维重建
+%PSO_VLISEA  ISEA（原始对比方法）——基于粒子群优化(PSO)的多视角SAR三维重建
+%ISEA (original baseline) — multi-view SAR 3D reconstruction based on PSO
+%  注：函数名 pso_vlisea 保留以兼容旧调用 / Function name kept for backward compatibility.
 %
 %  参考文献 / References:
 %    [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
@@ -11,9 +13,13 @@ function [points_final, points_energy, exit_info, final_masks] = pso_vlisea(imag
 %        https://doi.org/10.1109/ICNN.1995.488968
 %    引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 %
-%  不预先划分体素空间，而是用"粗网格初筛 + PSO 精化"直接搜索多视角
+%  中文：不预先划分体素空间，而是用"粗网格初筛 + PSO 精化"直接搜索多视角
 %  掩膜累加能量最大的三维坐标；擦除该位置的能量掩膜后反复执行，
 %  直到剩余能量低于初始总能量的指定比例。
+%  English: Instead of pre-partitioning the voxel space, it searches for the
+%  3D coordinates maximizing the multi-view masked energy via "coarse-grid
+%  screening + PSO refinement", erases the energy mask at that location, and
+%  repeats until the residual energy falls below a specified ratio.
 %
 %  适应性函数: f(x,y,z) = Σ_k mask_k(proj_k(x,y,z)) × img_k(proj_k(x,y,z))
 %  即: 所有视角下掩膜处图像能量的累加和 (无投票限制)
@@ -118,7 +124,7 @@ function [points_final, points_energy, exit_info, final_masks] = pso_vlisea(imag
 
     if verbose
         fprintf('========================================\n');
-        fprintf('PSO-VLISEA 三维重建\n');
+        fprintf('ISEA（原始对比方法 / original baseline）三维重建 / 3D Reconstruction\n');
         fprintf('========================================\n');
         fprintf('视角数:           %d\n', n_views);
         fprintf('搜索范围:         [%.1f,%.1f]×[%.1f,%.1f]×[%.1f,%.1f]\n', ...

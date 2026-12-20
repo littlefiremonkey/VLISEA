@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""当前最新版本（training-free 物理核心 + 八叉树细化）跨来源评估。
+"""VLISEA（training-free 物理核心 + 八叉树细化）跨来源评估 / Cross-source evaluation of VLISEA.
 
 不使用目标参考点云/CAD 做任何训练或微调；参考点云仅用于评测。
+No training or fine-tuning on target reference point clouds/CAD is used; references
+are for evaluation only.
 """
 import argparse
 import csv
@@ -89,7 +91,7 @@ def main():
                     p = filter_bounds(pts, eval_bounds)
                     return compute_metrics_sargs(p, ref), p
 
-            # 1) 当前最新版本：training-free 物理核心 + 八叉树细化
+            # 1) VLISEA（主方法 / main method）：training-free 物理核心 + 八叉树细化
             t0 = time.time()
             bounds, _, binfo = auto_scene_bounds(
                 it, mt, cams, target_voxel=0.3, active_rel=0.15, margin_voxels=1.5)
@@ -118,7 +120,7 @@ def main():
             m_phys["min_voxel_size"] = phys["voxel_size"]
             m_phys["grid_step"] = phys["step"]
 
-            # 2) 原始 PSO-VLISEA 基线
+            # 2) ISEA（原始对比方法 / original baseline）
             try:
                 if group == "sargs":
                     isea_pts = load_isea_points_sargs(cfg["isea_mat"])
@@ -146,7 +148,7 @@ def main():
                         m["recon2cad_mean_m"], m.get("time_s", m.get("elapsed_s", 0))))
 
             _print("ISEA", m_isea)
-            _print("physics", m_phys)
+            _print("VLISEA", m_phys)
 
             all_metrics.setdefault(group, {})[name] = {
                 "physics": m_phys,
@@ -213,7 +215,7 @@ def _setup_3d(ax, title):
 
 
 def _plot_compare(plot_data, all_metrics, group, names, out_dir):
-    methods = [("ISEA", "PSO-VLISEA"), ("physics", "Physics (octree refinement)")]
+    methods = [("ISEA", "ISEA"), ("physics", "VLISEA")]
     fig = plt.figure(figsize=(4.4 * len(names), 8.0), dpi=110)
     for r, (key, label) in enumerate(methods):
         for c, name in enumerate(names):
@@ -245,7 +247,7 @@ def _plot_compare(plot_data, all_metrics, group, names, out_dir):
                 title = "%s | %s" % (name, label)
             _setup_3d(ax, title)
             set_equal_3d_axes(ax, [ref, pts])
-    fig.suptitle("%s: training-free reconstruction vs PSO-VLISEA (no target GT / no fine-tune)"
+    fig.suptitle("%s: VLISEA vs ISEA (no target GT / no fine-tune)"
                  % group, fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(out_dir, "compare_%s.png" % group), bbox_inches="tight")
@@ -253,8 +255,8 @@ def _plot_compare(plot_data, all_metrics, group, names, out_dir):
 
 
 def _plot_bars(all_metrics, group, names, out_dir):
-    methods = [("ISEA", "PSO-VLISEA", "#2f855a"),
-               ("physics", "Physics (octree)", "#2b6cb0")]
+    methods = [("ISEA", "ISEA", "#2f855a"),
+               ("physics", "VLISEA", "#2b6cb0")]
     q_label = "F1@0.25" if group == "sargs" else "Inlier@0.10"
     fields = [("chamfer", "Chamfer (m) ↓"),
               ("coverage@0.20", "Coverage@0.20 ↑"),
@@ -279,7 +281,7 @@ def _plot_bars(all_metrics, group, names, out_dir):
         ax.set_title(title, fontsize=10)
         ax.grid(axis="y", alpha=0.25)
         ax.legend(fontsize=7)
-    fig.suptitle("%s: training-free physics vs PSO-VLISEA" % group, fontsize=11)
+    fig.suptitle("%s: VLISEA vs ISEA" % group, fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(os.path.join(out_dir, "bars_%s.png" % group), bbox_inches="tight")
     plt.close(fig)

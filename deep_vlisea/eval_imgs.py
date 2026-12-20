@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""在本地 ``imgs/renders`` 全部数据集上运行 training-free 物理核心并生成结果。
+"""在本地 ``imgs/renders`` 全部数据集上运行 VLISEA 物理核心并生成结果。
+Run the VLISEA physics core on all local ``imgs/renders`` datasets and generate results.
 
 参考文献 / References:
   [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
@@ -38,6 +39,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+
+# 中英双语标题字体 / Bilingual figure font (Chinese + English)
+plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+plt.rcParams["axes.unicode_minus"] = False
 
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 ISEA_DIR = os.path.dirname(THIS_DIR)
@@ -174,8 +179,8 @@ def _plot_dataset(cfg, pred, eng, ref, data, metrics, out_path):
         sc = ax1.scatter(pred[:, 0], pred[:, 1], pred[:, 2], s=3.0,
                          c=eng if len(eng) == len(pred) else color,
                          cmap="jet", alpha=0.7, depthshade=False)
-        fig.colorbar(sc, ax=ax1, shrink=0.55, pad=0.08, label="Energy")
-    _setup_3d(ax1, "%s reconstruction (N=%d)" % (cfg["display"], len(pred)))
+        fig.colorbar(sc, ax=ax1, shrink=0.55, pad=0.08, label="能量 Energy")
+    _setup_3d(ax1, "%s 重建 Reconstruction (N=%d)" % (cfg["display"], len(pred)))
     set_equal_3d_axes(ax1, [pred])
 
     ax2 = fig.add_subplot(1, 3, 2, projection="3d")
@@ -187,15 +192,15 @@ def _plot_dataset(cfg, pred, eng, ref, data, metrics, out_path):
         ax2.scatter(pred[:, 0], pred[:, 1], pred[:, 2], s=2.5, c=color,
                     alpha=0.65, depthshade=False)
     if ref is not None:
-        _setup_3d(ax2, "Reference (gray) vs reconstruction (blue)")
+        _setup_3d(ax2, "参考 Reference (灰 gray) vs 重建 Reconstruction (蓝 blue)")
         set_equal_3d_axes(ax2, [ref, pred])
     else:
-        _setup_3d(ax2, "No 3D reference available")
+        _setup_3d(ax2, "无三维参考 / No 3D reference")
         set_equal_3d_axes(ax2, [pred])
 
     ax3 = fig.add_subplot(1, 3, 3)
     ax3.imshow(data["images"][0], cmap="gray")
-    ax3.set_title("Input view 1 (%d views total)" % len(data["cameras"]),
+    ax3.set_title("输入视角 Input view 1 (共 %d 视角 / views)" % len(data["cameras"]),
                   fontsize=9)
     ax3.set_xticks([])
     ax3.set_yticks([])
@@ -209,14 +214,14 @@ def _plot_dataset(cfg, pred, eng, ref, data, metrics, out_path):
 
 def _metric_subtitle(kind, m):
     if kind == "cad":
-        return "Chamfer=%.3f m, Coverage@0.2=%.2f, Inlier@0.1=%.2f" % (
+        return "Chamfer 倒角=%.3f m, Coverage 覆盖率@0.2=%.2f, Inlier 内点@0.1=%.2f" % (
             m.get("chamfer_sym_mean_m", np.nan), m.get("cad_coverage_0.20m", np.nan),
             m.get("recon_inlier_0.10m", np.nan))
     if kind == "sargs":
-        return "Chamfer=%.3f m, Coverage@0.2=%.2f, F1@0.25=%.2f" % (
+        return "Chamfer 倒角=%.3f m, Coverage 覆盖率@0.2=%.2f, F1@0.25=%.2f" % (
             m.get("chamfer_l1", np.nan), m.get("coverage_0.20", np.nan),
             m.get("f1_0.25", np.nan))
-    return "N=%d, residual=%.1f%%" % (
+    return "N=%d, 残余能量 residual=%.1f%%" % (
         m.get("n_points", 0), 100.0 * m.get("residual_energy_ratio", np.nan))
 
 
@@ -234,7 +239,7 @@ def _plot_overview(results, out_path):
                        alpha=0.65, depthshade=False)
         _setup_3d(ax, "%s (N=%d)" % (cfg["display"], len(pred)))
         set_equal_3d_axes(ax, [pred])
-    fig.suptitle("Training-free physics core (octree refinement): all imgs datasets",
+    fig.suptitle("VLISEA 训练无关物理核心（八叉树细化）/ Training-free physics core (octree refinement): all imgs datasets",
                  fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(out_path, bbox_inches="tight")
@@ -249,14 +254,14 @@ def _plot_bars(results, kind, out_path):
     x = np.arange(len(names))
     if kind == "cad":
         fields = [
-            ("chamfer_sym_mean_m", "Chamfer (m) ↓"),
-            ("cad_coverage_0.20m", "Coverage@0.20 ↑"),
-            ("recon_inlier_0.10m", "Inlier@0.10 ↑"),
+            ("chamfer_sym_mean_m", "Chamfer 倒角 (m) ↓"),
+            ("cad_coverage_0.20m", "Coverage 覆盖率@0.20 ↑"),
+            ("recon_inlier_0.10m", "Inlier 内点@0.10 ↑"),
         ]
     else:
         fields = [
-            ("chamfer_l1", "Chamfer (m) ↓"),
-            ("coverage_0.20", "Coverage@0.20 ↑"),
+            ("chamfer_l1", "Chamfer 倒角 (m) ↓"),
+            ("coverage_0.20", "Coverage 覆盖率@0.20 ↑"),
             ("f1_0.25", "F1@0.25 ↑"),
         ]
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.4), dpi=130)
@@ -267,7 +272,7 @@ def _plot_bars(results, kind, out_path):
         ax.set_xticklabels(names, fontsize=9, rotation=15)
         ax.set_title(title, fontsize=10)
         ax.grid(axis="y", alpha=0.25)
-    fig.suptitle("%s: reconstruction quality vs reference" % kind.upper(),
+    fig.suptitle("%s: 重建质量对比 / Reconstruction quality vs reference" % kind.upper(),
                  fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(out_path, bbox_inches="tight")
@@ -293,7 +298,7 @@ def main():
     for cfg in DATASETS:
         folder = os.path.join(RENDERS_ROOT, cfg["folder"])
         if not os.path.isdir(folder):
-            print("[skip] 目录不存在: %s" % folder)
+            print("[skip] 目录不存在 / folder not found: %s" % folder)
             continue
         print("\n=== %s (%s) ===" % (cfg["display"], cfg["folder"]), flush=True)
         t_start = time.time()

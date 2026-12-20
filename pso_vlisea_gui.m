@@ -1,5 +1,6 @@
 function pso_vlisea_gui()
-%PSO_VLISEA_GUI  统一版 VLISEA 三维重建可视化平台
+%PSO_VLISEA_GUI  VLISEA 统一三维重建可视化平台 / Unified visualization platform for VLISEA
+%  SAR多视图三维重建 / SAR Multi-view 3D Reconstruction
 %
 %  参考文献 / References:
 %    [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
@@ -7,11 +8,17 @@ function pso_vlisea_gui()
 %        IEEE Trans. Geosci. Remote Sens., vol. 64, Art. no. 5207416, 2026.
 %        https://doi.org/10.1109/TGRS.2026.3691997
 %    引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
-%  支持两种方法：
-%    1) 最新版：training-free 物理核心 + 由粗到细八叉树细化（Python）
-%    2) 原始版：PSO-VLISEA（MATLAB）
+%  支持两种方法 / Two methods are supported:
+%    1) VLISEA（主方法 / Main method）：training-free 物理核心 + 由粗到细八叉树细化（Python）
+%       training-free physics core + coarse-to-fine octree refinement (Python)
+%    2) ISEA（原始对比方法 / Original baseline）：基于粒子群优化 PSO 的 MATLAB 实现
+%       PSO-based MATLAB implementation (original baseline)
 %  支持真实数据 / 仿真数据；加载数据后自动估计搜索范围，可手动修改；
 %  重建完成后可在“视角对比”查看各视角原始图像、剩余能量与剩余掩膜。
+%  Supports real/simulated data; search bounds are estimated automatically after
+%  loading and can be edited manually; after reconstruction, the "View Comparison"
+%  tab shows each view's original image, residual energy, and residual mask.
+%  注：函数名 pso_vlisea_gui 保留以兼容旧调用 / Function name kept for compatibility.
 
     G = struct();
     G.images={}; G.params_list={}; G.pts=[]; G.eng=[]; G.masks={};
@@ -22,14 +29,14 @@ function pso_vlisea_gui()
     % ════════════════════════════════════════════
     %  主窗口
     % ════════════════════════════════════════════
-    fig = uifigure('Name','VLISEA 统一三维重建可视化平台', ...
+    fig = uifigure('Name','VLISEA  SAR多视图三维重建 / SAR Multi-view 3D Reconstruction', ...
         'Position',[40,20,1210,820], 'Resize','off', ...
         'Color',[0.94,0.95,0.97]);
 
     top = uipanel(fig, 'Position',[0,775,1210,45], ...
         'BackgroundColor',[0.18,0.30,0.50], 'BorderType','none');
-    uilabel(top, 'Text','VLISEA  统一三维重建可视化平台  (最新物理核心 / 原始 PSO-VLISEA)', ...
-        'Position',[18,5,800,34], 'FontSize',18, 'FontWeight','bold', ...
+    uilabel(top, 'Text','VLISEA  SAR多视图三维重建 / SAR Multi-view 3D Reconstruction  (VLISEA / ISEA)', ...
+        'Position',[18,5,1120,34], 'FontSize',16, 'FontWeight','bold', ...
         'FontColor',[1,1,1]);
 
     % ════════════════════════════════════════════
@@ -43,13 +50,13 @@ function pso_vlisea_gui()
         'BorderType','none', 'BackgroundColor',[1,1,1]);
     mode_g = uigridlayout(mode_p, [1,2], 'Padding',[0,0,0,0], ...
         'ColumnWidth',{'1x','1x'});
-    btn_sim = uibutton(mode_g, 'Text','  仿真实验', 'FontSize',13, ...
+    btn_sim = uibutton(mode_g, 'Text','  仿真实验 / Sim', 'FontSize',12, ...
         'FontWeight','bold', 'BackgroundColor',[0.20,0.40,0.65], 'FontColor',[1,1,1]);
-    btn_real= uibutton(mode_g, 'Text','  真实数据', 'FontSize',13, ...
+    btn_real= uibutton(mode_g, 'Text','  真实数据 / Real', 'FontSize',12, ...
         'FontWeight','bold', 'BackgroundColor',[0.55,0.55,0.60], 'FontColor',[1,1,1]);
 
     % ---- 仿真参数 ----
-    sim_p = uipanel(left, 'Title','仿真参数', ...
+    sim_p = uipanel(left, 'Title','仿真参数 / Simulation', ...
         'FontSize',11, 'FontWeight','bold', ...
         'BackgroundColor',[1,1,1], 'BorderType','line', ...
         'HighlightColor',[0.30,0.50,0.70], ...
@@ -72,7 +79,7 @@ function pso_vlisea_gui()
     fld_sz = uieditfield(sim_l,'text','Value','124×124','FontSize',10);
 
     % ---- 重建参数（含方法选择、范围、两种方法参数） ----
-    rec_p = uipanel(left, 'Title','重建参数', ...
+    rec_p = uipanel(left, 'Title','重建参数 / Reconstruction', ...
         'FontSize',11, 'FontWeight','bold', ...
         'BackgroundColor',[1,1,1], 'BorderType','line', ...
         'HighlightColor',[0.30,0.50,0.70], ...
@@ -84,8 +91,8 @@ function pso_vlisea_gui()
 
     add_lbl(rec_l,1,'重建方法');
     dd_method = uidropdown(rec_l, 'Items', ...
-        {'最新版（物理核心+八叉树）','原始 PSO-VLISEA'}, ...
-        'Value','最新版（物理核心+八叉树）', 'FontSize',10);
+        {'VLISEA（物理核心+八叉树）','ISEA（原始对比方法）'}, ...
+        'Value','VLISEA（物理核心+八叉树）', 'FontSize',10);
 
     add_lbl(rec_l,2,'X范围(m)'); fld_rx=uieditfield(rec_l,'text','Value','-7.4~7.4','FontSize',10);
     add_lbl(rec_l,3,'Y范围(m)'); fld_ry=uieditfield(rec_l,'text','Value','-7.4~7.4','FontSize',10);
@@ -104,20 +111,20 @@ function pso_vlisea_gui()
         'Position',[6,56,333,66]);
     btn_g = uigridlayout(btn_box, [2,2], 'RowHeight',{30,30}, ...
         'Padding',[0,0,0,0], 'ColumnWidth',{'1x','1x'});
-    btn_run = uibutton(btn_g, 'Text','运行重建', 'FontSize',13, ...
+    btn_run = uibutton(btn_g, 'Text','运行重建 / Run', 'FontSize',12, ...
         'FontWeight','bold', 'BackgroundColor',[0.16,0.62,0.28], 'FontColor',[1,1,1]);
-    btn_save= uibutton(btn_g, 'Text','保存结果', 'FontSize',13, ...
+    btn_save= uibutton(btn_g, 'Text','保存结果 / Save', 'FontSize',12, ...
         'FontWeight','bold', 'BackgroundColor',[0.32,0.42,0.62], 'FontColor',[1,1,1], ...
         'Enable','off');
-    btn_stl = uibutton(btn_g, 'Text','导入STL', 'FontSize',13, ...
+    btn_stl = uibutton(btn_g, 'Text','导入STL / Load', 'FontSize',12, ...
         'FontWeight','bold', 'BackgroundColor',[0.55,0.35,0.65], 'FontColor',[1,1,1], ...
         'Enable','off');
-    btn_stl_clr = uibutton(btn_g, 'Text','清除STL', 'FontSize',13, ...
+    btn_stl_clr = uibutton(btn_g, 'Text','清除STL / Clear', 'FontSize',12, ...
         'FontWeight','bold', 'BackgroundColor',[0.45,0.45,0.50], 'FontColor',[1,1,1], ...
         'Enable','off');
 
     % ---- STL位姿变换面板 ----
-    xform_p = uipanel(left, 'Title','STL 位姿变换', ...
+    xform_p = uipanel(left, 'Title','STL 位姿变换 / Pose', ...
         'FontSize',10, 'FontWeight','bold', ...
         'BackgroundColor',[1,1,1], 'BorderType','line', ...
         'HighlightColor',[0.55,0.35,0.65], 'Visible','off', ...
@@ -145,7 +152,7 @@ function pso_vlisea_gui()
     uilabel(xf_g,'Text','','FontSize',9);
     uilabel(xf_g,'Text','','FontSize',9);
 
-    st_lbl = uilabel(left, 'Text','就绪', 'FontSize',9, ...
+    st_lbl = uilabel(left, 'Text','就绪 / Ready', 'FontSize',9, ...
         'Position',[14,116,300,16], 'FontColor',[0.35,0.35,0.40]);
 
     sim_p.Position = [6, 500, 333, 210];
@@ -159,8 +166,8 @@ function pso_vlisea_gui()
         'HighlightColor',[0.80,0.82,0.85]);
 
     tab_g = uitabgroup(right, 'Position',[4,78,834,678]);
-    t3=uitab(tab_g,'Title','3D 点云');
-    tv=uitab(tab_g,'Title','视角对比（剩余能量）');
+    t3=uitab(tab_g,'Title','3D 点云 / 3D Point Cloud');
+    tv=uitab(tab_g,'Title','视角对比（剩余能量）/ View Comparison');
 
     ax3 = uiaxes(t3, 'Position',[20,20,790,630], ...
         'Color',[0.97,0.97,0.98], 'FontSize',10, 'Box','on');
@@ -170,17 +177,17 @@ function pso_vlisea_gui()
 
     % 视角对比：原图 / 剩余能量 / 剩余掩膜
     vg = uigridlayout(tv, [2,1], 'RowHeight',{28,'1x'}, 'Padding',[4,2,4,2]);
-    view_dd = uidropdown(vg, 'Items',{'加载数据后可用'}, ...
-        'Value','加载数据后可用', 'FontSize',10);
+    view_dd = uidropdown(vg, 'Items',{'加载数据后可用 / Load data first'}, ...
+        'Value','加载数据后可用 / Load data first', 'FontSize',10);
     vim_g = uigridlayout(vg, [1,3], 'Padding',[0,0,0,0], ...
         'ColumnWidth',{'1x','1x','1x'});
     ax_v = gobjects(1,3);
     for i=1:3
         ax_v(i) = uiaxes(vim_g, 'FontSize',9); colormap(ax_v(i),'hot'); axis(ax_v(i),'equal');
     end
-    title(ax_v(1),'原始图像','FontWeight','bold');
-    title(ax_v(2),'剩余能量','FontWeight','bold');
-    title(ax_v(3),'剩余掩膜','FontWeight','bold');
+    title(ax_v(1),'原始图像 / Original','FontWeight','bold');
+    title(ax_v(2),'剩余能量 / Residual Energy','FontWeight','bold');
+    title(ax_v(3),'剩余掩膜 / Residual Mask','FontWeight','bold');
 
     % 信息栏
     info_p = uipanel(right, 'Position',[4,4,834,68], ...
@@ -189,7 +196,7 @@ function pso_vlisea_gui()
         'ColumnWidth',{'1x','1x','1x','1x','1x','1x'}, ...
         'RowHeight',{18,18});
     info_v = struct();
-    names = {'点数','X范围(m)','Y范围(m)','Z范围(m)','能量','耗时'};
+    names = {'点数 N','X范围(m)','Y范围(m)','Z范围(m)','能量 E','耗时 t'};
     for i=1:6
         uilabel(info_l,'Text',names{i},'FontSize',9,...
             'FontWeight','bold','FontColor',[0.30,0.33,0.40]);
@@ -199,7 +206,7 @@ function pso_vlisea_gui()
     log_area = uitextarea(fig,'Position',[360,4,842,72], ...
         'FontName','Consolas','FontSize',9,'Editable','off',...
         'BackgroundColor',[0.06,0.06,0.10],'FontColor',[0.15,0.90,0.35],...
-        'Value',{'[系统] 就绪'});
+        'Value',{'[系统/System] 就绪 / Ready'});
 
     % ════════════════════════════════════════════
     %  回调
@@ -216,12 +223,12 @@ function pso_vlisea_gui()
     dd_method.ValueChangedFcn =@(~,~) method_changed();
 
     function method_changed()
-        if contains(dd_method.Value,'最新')
+        if contains(dd_method.Value,'VLISEA')
             G.method='latest';
-            log('[方法] 最新版：物理核心 + 八叉树细化');
+            log('[方法/Method] VLISEA：物理核心 + 八叉树细化 / physics core + octree refinement');
         else
             G.method='pso';
-            log('[方法] 原始版：PSO-VLISEA');
+            log('[方法/Method] ISEA：原始对比方法 / original baseline (PSO-refined)');
         end
     end
 
@@ -237,7 +244,7 @@ function pso_vlisea_gui()
             btn_box.Position=[6, 56, 333, 66];
             btn_stl.Enable='off'; btn_stl_clr.Enable='off';
             xform_p.Visible='off'; clear_stl();
-            log('[模式] 仿真实验');
+            log('[模式/Mode] 仿真实验 / Simulation');
         else
             btn_sim.BackgroundColor=[0.55,0.55,0.60];
             btn_real.BackgroundColor=[0.20,0.40,0.65];
@@ -247,7 +254,7 @@ function pso_vlisea_gui()
             btn_box.Position=[6, 56, 333, 66];
             btn_stl.Enable='off'; btn_stl_clr.Enable='off';
             xform_p.Visible='off'; clear_stl();
-            log('[模式] 真实数据 - 选择文件夹');
+            log('[模式/Mode] 真实数据 - 选择文件夹 / Real data - select folder');
             pick();
         end
     end
@@ -268,14 +275,14 @@ function pso_vlisea_gui()
             if isfield(pm{1},'source_format') && strcmp(pm{1}.source_format,'sar_cad_renders')
                 fld_vsz.Value = 0.02;
                 fld_mlp.Value = 6000;
-                log(sprintf('[加载] %d个视角 (SAR-CAD renders，已扣除固定地面背景): %s',G.n_views,folder));
+                log(sprintf('[加载/Load] %d个视角 / views (SAR-CAD renders, 已扣除固定地面背景 / ground background removed): %s',G.n_views,folder));
             else
-                log(sprintf('[加载] %d个视角: %s',G.n_views,folder));
+                log(sprintf('[加载/Load] %d个视角 / views: %s',G.n_views,folder));
             end
             apply_auto_bounds();
         catch ME
-            uialert(fig,ME.message,'加载失败');
-            log(sprintf('[错误] %s',ME.message));
+            uialert(fig,ME.message,'加载失败 / Load failed');
+            log(sprintf('[错误/Error] %s',ME.message));
         end
     end
 
@@ -300,7 +307,7 @@ function pso_vlisea_gui()
             na(k)=p.azimuth_samples; nr(k)=p.range_samples;
         end
         if isempty(images_stack)
-            error('各视角图像尺寸不一致，无法调用最新版重建');
+            error('各视角图像尺寸不一致，无法调用 VLISEA 重建 / Inconsistent image sizes across views; cannot run VLISEA reconstruction');
         end
         in_mat = [tempname, '.mat'];
         azimuth_samples = na; range_samples = nr;
@@ -320,7 +327,7 @@ function pso_vlisea_gui()
 
     function apply_auto_bounds()
         if G.n_views==0, return; end
-        st_lbl.Text='估计搜索范围...'; drawnow;
+        st_lbl.Text='估计搜索范围 / Estimating bounds...'; drawnow;
         in_mat = []; out_mat = [tempname, '.mat'];
         try
             in_mat = save_bridge_input();
@@ -334,7 +341,7 @@ function pso_vlisea_gui()
             fld_rx.Value = sprintf('%.2f~%.2f', d.x_range(1), d.x_range(2));
             fld_ry.Value = sprintf('%.2f~%.2f', d.y_range(1), d.y_range(2));
             fld_rz.Value = sprintf('%.2f~%.2f', d.z_range(1), d.z_range(2));
-            log(sprintf('[自动范围] X[%.2f,%.2f] Y[%.2f,%.2f] Z[%.2f,%.2f] (可手动修改)', ...
+            log(sprintf('[自动范围/Auto bounds] X[%.2f,%.2f] Y[%.2f,%.2f] Z[%.2f,%.2f] (可手动修改 / editable)', ...
                 d.x_range(1), d.x_range(2), d.y_range(1), d.y_range(2), d.z_range(1), d.z_range(2)));
         catch ME
             % 回退：按相机视场估计保守范围
@@ -346,14 +353,14 @@ function pso_vlisea_gui()
                 fld_rx.Value = sprintf('%.2f~%.2f', -hx, hx);
                 fld_ry.Value = sprintf('%.2f~%.2f', -hy, hy);
                 fld_rz.Value = sprintf('%.2f~%.2f', 0, hz);
-                log(sprintf('[自动范围] Python桥接失败，已用相机视场回退: %s', ME.message));
+                log(sprintf('[自动范围/Auto bounds] Python桥接失败 / bridge failed，已用相机视场回退 / fallback to camera FOV: %s', ME.message));
             catch ME2
-                log(sprintf('[警告] 自动范围失败: %s', ME2.message));
+                log(sprintf('[警告/Warning] 自动范围失败 / auto bounds failed: %s', ME2.message));
             end
         end
         if ~isempty(in_mat) && isfile(in_mat), delete(in_mat); end
         if isfile(out_mat), delete(out_mat); end
-        st_lbl.Text='就绪';
+        st_lbl.Text='就绪 / Ready';
     end
 
     % ---------------- 重建 ----------------
@@ -366,7 +373,7 @@ function pso_vlisea_gui()
         clear_stl();
 
         if strcmp(G.mode,'sim')
-            log('[仿真] 生成数据...');
+            log('[仿真/Simulation] 生成数据 / Generating data...');
             try
                 G.target_pts=gen_tgt(dd_style.Value,fld_npt.Value);
                 vp=parse_vp();
@@ -377,17 +384,17 @@ function pso_vlisea_gui()
                     items{i}=sprintf('视角%d inc=%.0f° trk=%.0f°',i,G.params_list{i}.incidence_angle,G.params_list{i}.track_angle);
                 end
                 view_dd.Items=items; view_dd.Value=items{1};
-                log(sprintf('[仿真] %d目标, %d视角',size(G.target_pts,1),G.n_views));
+                log(sprintf('[仿真/Simulation] %d目标 / targets, %d视角 / views',size(G.target_pts,1),G.n_views));
                 apply_auto_bounds();
             catch ME
-                uialert(fig,ME.message,'失败');
-                log(sprintf('[错误] %s',ME.message));
+                uialert(fig,ME.message,'失败 / Failed');
+                log(sprintf('[错误/Error] %s',ME.message));
                 G.running=false; btn_run.Enable='on'; return;
             end
         end
 
         if G.n_views==0
-            uialert(fig,'请先加载数据','无数据');
+            uialert(fig,'请先加载数据 / Please load data first','无数据 / No data');
             G.running=false; btn_run.Enable='on'; return;
         end
 
@@ -406,10 +413,10 @@ function pso_vlisea_gui()
         ni = max(5, round(fld_ips.Value));
         ml = max(10, round(fld_mlp.Value));
 
-        log(sprintf('[方法] %s', dd_method.Value));
-        log(sprintf('[参数] 范围[%.2f,%.2f]×[%.2f,%.2f]×[%.2f,%.2f] 掩膜%.3fm 阈值%.3f 终止%.3f', ...
+        log(sprintf('[方法/Method] %s', dd_method.Value));
+        log(sprintf('[参数/Params] 范围/range[%.2f,%.2f]×[%.2f,%.2f]×[%.2f,%.2f] 掩膜/voxel%.3fm 阈值/thr%.3f 终止/stop%.3f', ...
             xr(1),xr(2), yr(1),yr(2), zr(1),zr(2), vs, eb, se));
-        st_lbl.Text='重建中...'; drawnow;
+        st_lbl.Text='重建中 / Reconstructing...'; drawnow;
 
         try
             if strcmp(G.method,'pso')
@@ -420,16 +427,16 @@ function pso_vlisea_gui()
                     'max_outer_loops',ml,...
                     'pso_n_particles',np,...
                     'pso_max_iter',ni,'verbose',false);
-                log(sprintf('[参数] PSO粒子%d 迭代%d 外循环%d', np, ni, ml));
+                log(sprintf('[参数/Params] PSO粒子/particles %d 迭代/iter %d 外循环/outer %d', np, ni, ml));
                 t0=tic;
                 [pts,eng,exit_info,msk]=pso_vlisea(G.images,G.params_list,opts);
                 elapsed=toc(t0);
                 G.pts=pts; G.eng=eng; G.masks=msk;
                 G.initial_masks=build_init_masks(eb);
                 G.res_ratio=view_ratios(G.initial_masks,G.masks);
-                log(sprintf('[完成] 原始 PSO-VLISEA: %d点, %.2fs', size(pts,1), elapsed));
+                log(sprintf('[完成/Done] ISEA（原始对比方法 / original baseline）: %d点/points, %.2fs', size(pts,1), elapsed));
             else
-                % 最新版：通过 Python 桥接调用 training-free 物理核心 + 八叉树细化
+                % VLISEA（主方法 / main method）：通过 Python 桥接调用 training-free 物理核心 + 八叉树细化
                 in_mat = save_bridge_input();
                 out_mat = [tempname, '.mat'];
                 [pyexe, bridge] = bridge_paths();
@@ -462,8 +469,8 @@ function pso_vlisea_gui()
                 else
                     G.res_ratio=view_ratios(G.initial_masks,G.masks);
                 end
-                log(sprintf('[完成] 最新版（物理核心+%d轮八叉树）: %d点, %.2fs, 总剩余能量%.2f%%', ...
-                    oct, size(pts,1), elapsed, 100*mean(G.res_ratio)));
+                log(sprintf('[完成/Done] VLISEA（物理核心+%d轮八叉树 / physics core + %d octree levels）: %d点/points, %.2fs, 总剩余能量/mean residual energy %.2f%%', ...
+                    oct, oct, size(pts,1), elapsed, 100*mean(G.res_ratio)));
             end
             if ~isempty(G.pts)
                 set(info_v.v1,'Text',sprintf('%d',size(G.pts,1)));
@@ -478,11 +485,11 @@ function pso_vlisea_gui()
             if strcmp(G.mode,'real')
                 btn_stl.Enable='on';
             end
-            st_lbl.Text=sprintf('完成: %d点, %.2fs',size(G.pts,1),elapsed);
+            st_lbl.Text=sprintf('完成 / Done: %d点/points, %.2fs',size(G.pts,1),elapsed);
         catch ME
-            log(sprintf('[错误] %s',ME.message));
-            uialert(fig,ME.message,'重建失败');
-            st_lbl.Text='重建失败';
+            log(sprintf('[错误/Error] %s',ME.message));
+            uialert(fig,ME.message,'重建失败 / Reconstruction failed');
+            st_lbl.Text='重建失败 / Failed';
         end
         G.running=false; btn_run.Enable='on';
     end
@@ -551,7 +558,7 @@ function pso_vlisea_gui()
         img=double(G.images{idx});
         cla(ax_v(1)); imagesc(ax_v(1),img); colormap(ax_v(1),'hot');
         axis(ax_v(1),'equal','tight');
-        title(ax_v(1),sprintf('原始图像 视角%d',idx),'FontWeight','bold');
+        title(ax_v(1),sprintf('原始图像 / Original 视角/View %d',idx),'FontWeight','bold');
 
         cla(ax_v(2)); cla(ax_v(3));
         if numel(G.masks)>=idx && ~isempty(G.masks{idx})
@@ -564,24 +571,24 @@ function pso_vlisea_gui()
             else
                 pct=100*sum(res_e(:))/max(sum(img(:)),eps);
             end
-            title(ax_v(2),sprintf('剩余能量 视角%d (%.2f%%)',idx,pct),'FontWeight','bold');
+            title(ax_v(2),sprintf('剩余能量 / Residual Energy 视角/View %d (%.2f%%)',idx,pct),'FontWeight','bold');
             imagesc(ax_v(3),msk); colormap(ax_v(3),'gray');
             axis(ax_v(3),'equal','tight');
-            title(ax_v(3),sprintf('剩余掩膜 (%.2f%%)',100*sum(msk(:))/numel(msk)),'FontWeight','bold');
+            title(ax_v(3),sprintf('剩余掩膜 / Residual Mask (%.2f%%)',100*sum(msk(:))/numel(msk)),'FontWeight','bold');
         else
-            title(ax_v(2),'剩余能量','FontWeight','bold');
-            title(ax_v(3),'剩余掩膜','FontWeight','bold');
+            title(ax_v(2),'剩余能量 / Residual Energy','FontWeight','bold');
+            title(ax_v(3),'剩余掩膜 / Residual Mask','FontWeight','bold');
         end
     end
 
     function save_r()
         if isempty(G.pts), return; end
-        [fn,p]=uiputfile('*.mat','保存结果','vli_sea_results.mat');
+        [fn,p]=uiputfile('*.mat','保存结果 / Save results','vli_sea_results.mat');
         if fn==0, return; end
         pts=G.pts; eng=G.eng; masks=G.masks; pl=G.params_list; tp=G.target_pts;
         method=G.method; bound_ranges=[fld_rx.Value; fld_ry.Value; fld_rz.Value];
         save(fullfile(p,fn),'pts','eng','masks','pl','tp','method');
-        log(sprintf('[保存] %s',fn));
+        log(sprintf('[保存/Save] %s',fn));
     end
 
     function log(msg)
@@ -615,7 +622,7 @@ function pso_vlisea_gui()
         fld_rx_.Value=0; fld_ry_.Value=0; fld_rz_.Value=0;
         fld_tx_.Value=0; fld_ty_.Value=0; fld_tz_.Value=0;
         fld_scale.Value=1;
-        log(sprintf('[STL] 缩放×%.2f 旋转(%.1f,%.1f,%.1f)° 平移(%.2f,%.2f,%.2f)m',...
+        log(sprintf('[STL] 缩放/Scale×%.2f 旋转/Rot(%.1f,%.1f,%.1f)° 平移/Trans(%.2f,%.2f,%.2f)m',...
             s,rad2deg(rx),rad2deg(ry),rad2deg(rz),dx,dy,dz));
     end
 
@@ -628,7 +635,7 @@ function pso_vlisea_gui()
         fld_rx_.Value=0; fld_ry_.Value=0; fld_rz_.Value=0;
         fld_tx_.Value=0; fld_ty_.Value=0; fld_tz_.Value=0;
         fld_scale.Value=1;
-        log('[STL] 已重置到初始位置');
+        log('[STL] 已重置到初始位置 / Reset to initial pose');
     end
 
     function clear_stl()
@@ -637,14 +644,14 @@ function pso_vlisea_gui()
         end
         G.stl_patch=[]; G.stl_faces=[]; G.stl_verts=[]; G.stl_verts0=[];
         xform_p.Visible='off'; btn_stl_clr.Enable='off';
-        log('[STL] 已清除');
+        log('[STL] 已清除 / Cleared');
     end
 
     function load_stl()
-        [fn,p]=uigetfile('*.stl','选择STL模型文件');
+        [fn,p]=uigetfile('*.stl','选择STL模型文件 / Select STL model');
         if fn==0, return; end
         fpath=fullfile(p,fn);
-        log(sprintf('[STL] 加载: %s',fn));
+        log(sprintf('[STL] 加载/Load: %s',fn));
         try
             [TR, fmt, ~, ~] = stlread(fpath);
             if isa(TR,'triangulation')
@@ -652,10 +659,10 @@ function pso_vlisea_gui()
             else
                 faces=TR.faces; verts=TR.vertices;
             end
-            log(sprintf('[STL] 格式:%s, %d面片, %d顶点',fmt,size(faces,1),size(verts,1)));
+            log(sprintf('[STL] 格式/Format:%s, %d面片/faces, %d顶点/vertices',fmt,size(faces,1),size(verts,1)));
         catch ME
-            uialert(fig,sprintf('STL读取失败:\n%s',ME.message),'错误');
-            log(sprintf('[STL] 失败: %s',ME.message)); return;
+            uialert(fig,sprintf('STL读取失败 / STL read failed:\n%s',ME.message),'错误 / Error');
+            log(sprintf('[STL] 失败/Failed: %s',ME.message)); return;
         end
         if ~isempty(G.pts) && size(verts,2)==3 && size(G.pts,2)==3
             vc=mean(verts,1); pc=mean(G.pts,1); verts=verts-vc+pc;
@@ -674,7 +681,7 @@ function pso_vlisea_gui()
             'FaceAlpha',0.35, 'FaceLighting','gouraud', 'AmbientStrength',0.5);
         hold(ax3,'off');
         btn_stl_clr.Enable='on';
-        log('[STL] 已叠加到3D视图');
+        log('[STL] 已叠加到3D视图 / Overlaid on 3D view');
     end
 
     % ---------------- 工具函数 ----------------

@@ -1,19 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this code or method, please cite the following paper."
-title: "VLISEA: Multi-view SAR Target 3-D Reconstruction"
+message: "若使用本代码或方法，请引用以下论文。/ If you use this code or method, please cite the following paper."
+title: "VLISEA: SAR多视图三维重建 / SAR Multi-view 3D Reconstruction"
+abstract: >-
+  VLISEA：基于多视角 SAR 图像能量掩膜累积与剥离的 SAR 多视图三维重建平台，
+  包含主方法 VLISEA（training-free 物理核心 + 在线八叉树细化）与原始对比方法 ISEA。
+  VLISEA is a SAR multi-view 3D reconstruction platform based on multi-view SAR
+  energy-mask accumulation and peeling, including the main method VLISEA
+  (training-free physics core with online octree refinement) and the original
+  baseline ISEA.
 type: software
 authors:
   - family-names: Liu
     given-names: Yifan
-version: 1.0.0
+version: 1.1.0
 date-released: "2026-12-20"
 license: MIT
 keywords:
+  - SAR multi-view 3D reconstruction
+  - SAR多视图三维重建
   - synthetic aperture radar
+  - 合成孔径雷达
   - 3-D reconstruction
+  - 三维重建
   - voxel
-  - multi-view
+  - 体素
   - ISEA
+  - VLISEA
 preferred-citation:
   type: article
   title: "3-D Reconstruction of Ship Targets With Complex Motion by Single-Channel Synthetic Aperture Radar"

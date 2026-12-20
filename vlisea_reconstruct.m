@@ -1,5 +1,7 @@
 function [points_final, points_energy] = vlisea_reconstruct(images, params_b, opts)
-%VLISEA_RECONSTRUCT  基于空间体素划分的多视角SAR三维重建
+%VLISEA_RECONSTRUCT  ISEA（原始对比方法）——基于空间体素划分的多视角SAR三维重建
+%ISEA (original baseline) — multi-view SAR 3D reconstruction via spatial voxel partition
+%  注：函数名 vlisea_reconstruct 保留以兼容旧调用 / Function name kept for backward compatibility.
 %
 %  参考文献 / References:
 %    [1] Y. Liu, X. Leng, X. Xu, J. Li, K. Ji, "3-D Reconstruction of Ship Targets
@@ -11,10 +13,14 @@ function [points_final, points_energy] = vlisea_reconstruct(images, params_b, op
 %        https://arxiv.org/abs/2506.21633
 %    引用格式见项目根目录 REFERENCES.md（IEEE / GB/T 7714 / BibTeX）。
 %
-%  通过空间体素划分方法，在多视角SAR图像中搜索有能量存在的体素单元，
+%  中文：通过空间体素划分方法，在多视角SAR图像中搜索有能量存在的体素单元，
 %  逐步细化体素尺寸，剔除空体素，实现目标三维重建。
+%  English: Searches for energy-bearing voxels across multi-view SAR images via
+%  spatial voxel partitioning, progressively refines voxel sizes, and removes
+%  empty voxels to reconstruct the 3D target.
 %
-%  投影方式使用 sar_world_to_pixel（源自SAR-GS项目的IPP斜距投影模型）。
+%  投影方式使用 sar_world_to_pixel（源自 SAR-GS 项目的 IPP 斜距投影模型）。
+%  Projection uses sar_world_to_pixel (IPP slant-range model from SAR-GS).
 %
 %  支持两种调用方式:
 %     方式A — 自动加载: vlisea_reconstruct(image_folder, opts)
@@ -116,7 +122,7 @@ function [points_final, points_energy] = vlisea_reconstruct(images, params_b, op
 
     if verbose
         fprintf('========================================\n');
-        fprintf('VLISEA 三维重建\n');
+        fprintf('ISEA（原始对比方法 / original baseline）三维重建 / 3D Reconstruction\n');
         fprintf('========================================\n');
         fprintf('视角数:         %d\n', n_views);
         fprintf('体素范围:       [%.0f, %.0f] x [%.0f, %.0f] x [%.0f, %.0f]\n', ...

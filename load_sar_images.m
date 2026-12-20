@@ -1,5 +1,6 @@
 function [images, params_list] = load_sar_images(folder_path, opts)
 %LOAD_SAR_IMAGES  从文件夹加载SAR图像并解析文件名中的成像参数
+%Load SAR images from a folder and parse imaging parameters from filenames
 %
 %  参考文献 / References:
 %    [3] T. D. Ross, S. W. Worrell, V. J. Velten, J. C. Mossing, M. L. Bryant,

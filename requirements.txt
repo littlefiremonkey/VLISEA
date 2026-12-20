@@ -1,4 +1,4 @@
-# Python 3.10+（开发环境：Python 3.13, CUDA 12.6, PyTorch 2.7）
+# Python 3.10+（开发环境 / dev env: Python 3.13, CUDA 12.6, PyTorch 2.7）
 numpy>=1.24
 scipy>=1.10
 torch>=2.0
