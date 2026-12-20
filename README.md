@@ -11,6 +11,14 @@
 
 **English**: Top row: three representative input views (SAR-CAD rendered Lamborghini, FEKO simulated Burke, and real MSTAR T72). Bottom row: the corresponding VLISEA 3D reconstruction point clouds (color indicates reconstruction energy). Full three-panel figures: [Lamborghini](deep_vlisea/results/recon_sarcad_lamborghini.png), [FEKO Burke](deep_vlisea/results/recon_feko_burke.png), and [MSTAR T72](deep_vlisea/results/recon_mstar_t72.png); all 8 datasets: [overview_all.png](deep_vlisea/results/overview_all.png).
 
+### 全部 8 组数据集重建总览 / Overview of All 8 Datasets
+
+![8 组数据集重建总览 / Overview of all 8 datasets](deep_vlisea/results/overview_all.png)
+
+**中文**：上图展示 `imgs/renders` 全部 8 组数据集的 VLISEA 三维重建点云总览（SAR-CAD 渲染 4 组、FEKO/RaySAR 仿真 3 组、MSTAR 实测 1 组）。
+
+**English**: The figure above shows the VLISEA 3D reconstruction overview for all 8 datasets under `imgs/renders` (4 SAR-CAD renders, 3 FEKO/RaySAR simulations, and 1 MSTAR real dataset).
+
 **中文简介**：VLISEA 是一个面向 SAR 多视图三维重建的研究与工程平台，基于多视角 SAR 图像的能量掩膜累积与剥离实现目标三维重建。项目包含当前主方法 VLISEA（training-free 物理核心 + 在线八叉树细化）、原始对比方法 ISEA（MATLAB 体素划分与 PSO 精化实现）、MATLAB 统一可视化 GUI，以及本地全数据集评估脚本。
 
 **English**: VLISEA is a research and engineering platform for **SAR multi-view 3D reconstruction**. It reconstructs 3D target points by accumulating and peeling energy masks across multi-view SAR images. The repository includes the main method **VLISEA** (training-free physics core with online octree refinement), the original baseline **ISEA** (MATLAB voxel-partition and PSO-refined implementations), a unified MATLAB GUI, and a local full-dataset evaluation script.
@@ -257,6 +265,9 @@ python deep_vlisea/eval_imgs.py --out_dir deep_vlisea/results --device cuda
 结果文件 / Result files:
 
 - 总览图 / Overview: [overview_all.png](deep_vlisea/results/overview_all.png)
+
+  ![8 组数据集重建总览 / Overview of all 8 datasets](deep_vlisea/results/overview_all.png)
+
 - 指标柱状图 / Metric bars: [bars_cad.png](deep_vlisea/results/bars_cad.png)、[bars_sargs.png](deep_vlisea/results/bars_sargs.png)
 - 指标表 / Metric tables: [metrics.csv](deep_vlisea/results/metrics.csv)、[metrics.json](deep_vlisea/results/metrics.json)
 - 单数据集图 / Per-dataset figures: `deep_vlisea/results/recon_*.png`
