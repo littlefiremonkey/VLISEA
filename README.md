@@ -3,6 +3,14 @@
 > **项目名称 / Project name**：VLISEA
 > **功能描述 / Description**：SAR多视图三维重建 / SAR Multi-view 3D Reconstruction
 
+## 典型输入与重建结果 / Representative Inputs & 3D Reconstruction Results
+
+![典型输入图像与三维重建结果 / Representative input views and 3D reconstruction results](deep_vlisea/results/showcase.png)
+
+**中文**：上排为三组典型输入图像（SAR-CAD 渲染的 Lamborghini、FEKO 仿真的 Burke、MSTAR 实测 T72），下排为对应的 VLISEA 三维重建点云（颜色表示重建能量）。单数据集完整三联图见 [Lamborghini](deep_vlisea/results/recon_sarcad_lamborghini.png)、[FEKO Burke](deep_vlisea/results/recon_feko_burke.png)、[MSTAR T72](deep_vlisea/results/recon_mstar_t72.png)，全部 8 组结果见 [overview_all.png](deep_vlisea/results/overview_all.png)。
+
+**English**: Top row: three representative input views (SAR-CAD rendered Lamborghini, FEKO simulated Burke, and real MSTAR T72). Bottom row: the corresponding VLISEA 3D reconstruction point clouds (color indicates reconstruction energy). Full three-panel figures: [Lamborghini](deep_vlisea/results/recon_sarcad_lamborghini.png), [FEKO Burke](deep_vlisea/results/recon_feko_burke.png), and [MSTAR T72](deep_vlisea/results/recon_mstar_t72.png); all 8 datasets: [overview_all.png](deep_vlisea/results/overview_all.png).
+
 **中文简介**：VLISEA 是一个面向 SAR 多视图三维重建的研究与工程平台，基于多视角 SAR 图像的能量掩膜累积与剥离实现目标三维重建。项目包含当前主方法 VLISEA（training-free 物理核心 + 在线八叉树细化）、原始对比方法 ISEA（MATLAB 体素划分与 PSO 精化实现）、MATLAB 统一可视化 GUI，以及本地全数据集评估脚本。
 
 **English**: VLISEA is a research and engineering platform for **SAR multi-view 3D reconstruction**. It reconstructs 3D target points by accumulating and peeling energy masks across multi-view SAR images. The repository includes the main method **VLISEA** (training-free physics core with online octree refinement), the original baseline **ISEA** (MATLAB voxel-partition and PSO-refined implementations), a unified MATLAB GUI, and a local full-dataset evaluation script.
